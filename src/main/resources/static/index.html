@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechCore Hardware Marketplace | App A (74378)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div>
+                <p class="eyebrow" id="storefront-meta">App A (Student 74378) | Partner: 72564</p>
+                <h1>TechCore Hardware Marketplace</h1>
+                <p class="subtitle">Our hardware inventory stored in PostgreSQL paired with live partner supply from NordCampus (72564) via REST.</p>
+            </div>
+            <nav class="header-nav" aria-label="API links">
+                <a class="nav-link" href="/api/products" target="_blank" rel="noopener">Our API (/api/products)</a>
+                <a class="nav-link" href="/api/external/products" target="_blank" rel="noopener">External Proxy JSON</a>
+                <a class="nav-link" href="/swagger-ui.html" target="_blank" rel="noopener">Swagger UI</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="summary-bar" aria-label="Catalog summary">
+            <article class="summary-card">
+                <span class="summary-label">Our Catalog (DB: products_74378)</span>
+                <strong class="summary-value" id="local-count">0 items</strong>
+            </article>
+            <article class="summary-card">
+                <span class="summary-label">Partner Supplier Status</span>
+                <strong class="summary-value" id="partner-status">Checking...</strong>
+            </article>
+            <article class="summary-card">
+                <span class="summary-label">External Products Shown</span>
+                <strong class="summary-value" id="external-count">0 items</strong>
+            </article>
+            <article class="summary-card summary-wide">
+                <span class="summary-label">Supplier Endpoint &amp; Latency</span>
+                <code class="endpoint-readout" id="partner-endpoint">Loading /api/info...</code>
+            </article>
+        </section>
+
+        <section class="filter-toolbar" aria-label="Search and filter both catalogs">
+            <div class="toolbar-field">
+                <label for="global-search">Search both catalogs</label>
+                <input id="global-search" type="search" placeholder="Search by name, SKU, or description...">
+            </div>
+            <div class="toolbar-field toolbar-category">
+                <label for="category-filter">Category filter</label>
+                <input id="category-filter" type="text" placeholder="All categories (e.g. Peripherals)">
+            </div>
+            <div class="toolbar-actions">
+                <button type="button" class="btn btn-secondary" id="apply-filters-btn">Filter Catalogs</button>
+                <button type="button" class="btn btn-ghost" id="reset-filters-btn">Reset</button>
+            </div>
+        </section>
+
+        <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+        <div class="marketplace-grid">
+            <section class="panel panel-local" aria-labelledby="local-heading">
+                <div class="panel-head">
+                    <div>
+                        <span class="source-tag source-local">Source: Our PostgreSQL Database</span>
+                        <h2 id="local-heading">Our Products</h2>
+                    </div>
+                    <span class="endpoint-chip">CRUD /api/products</span>
+                </div>
+
+                <form id="product-form" class="product-form" novalidate>
+                    <input type="hidden" id="product-id">
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="product-sku">SKU</label>
+                            <input id="product-sku" type="text" required maxlength="40" placeholder="TECH-501">
+                        </div>
+                        <div class="form-field">
+                            <label for="product-category">Category</label>
+                            <input id="product-category" type="text" required maxlength="80" placeholder="Peripherals">
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="product-name">Product name</label>
+                        <input id="product-name" type="text" required maxlength="150" placeholder="Product title">
+                    </div>
+                    <div class="form-field">
+                        <label for="product-description">Description</label>
+                        <textarea id="product-description" rows="2" maxlength="500" placeholder="Hardware specs or notes..."></textarea>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="product-price">Price (PLN)</label>
+                            <input id="product-price" type="number" min="0" step="0.01" required placeholder="0.00">
+                        </div>
+                        <div class="form-field">
+                            <label for="product-stock">Stock units</label>
+                            <input id="product-stock" type="number" min="0" step="1" required placeholder="0">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="product-submit">Add Product</button>
+                        <button type="button" class="btn btn-ghost" id="product-cancel" hidden>Cancel Edit</button>
+                    </div>
+                </form>
+
+                <div id="local-products" class="catalog-list" aria-live="polite">
+                    <p class="state-box">Loading our hardware catalog...</p>
+                </div>
+            </section>
+
+            <section class="panel panel-external" aria-labelledby="external-heading">
+                <div class="panel-head">
+                    <div>
+                        <span class="source-tag source-partner">Source: External Supplier REST API (72564)</span>
+                        <h2 id="external-heading">External Supplier Products</h2>
+                    </div>
+                    <button type="button" class="btn btn-secondary" id="refresh-external-btn">Sync Partner</button>
+                </div>
+
+                <div id="partner-alert" class="partner-alert" role="status" aria-live="polite" hidden></div>
+
+                <div id="external-products" class="catalog-list" aria-live="polite">
+                    <p class="state-box">Contacting NordCampus Supply backend (72564)...</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>TechCore Hardware (App A - Student 74378) | Java 21 + Spring Boot 3.5</span>
+            <span>Integrated via REST with NordCampus Supply (App B - Student 72564)</span>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
