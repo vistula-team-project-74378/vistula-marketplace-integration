@@ -13,8 +13,8 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
     @Query("""
             SELECT p FROM Product p
-            WHERE (:category IS NULL OR LOWER(p.category) = LOWER(:category))
-              AND (:q IS NULL
+            WHERE (:category = '' OR LOWER(p.category) = LOWER(:category))
+              AND (:q = ''
                    OR LOWER(p.name) LIKE LOWER(CONCAT('%', :q, '%'))
                    OR LOWER(p.sku) LIKE LOWER(CONCAT('%', :q, '%'))
                    OR LOWER(p.description) LIKE LOWER(CONCAT('%', :q, '%')))
