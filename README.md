@@ -10,11 +10,9 @@ Cross-Application REST API Integration project (Team Project - IT, Vistula Unive
 
 ## Deployment Links
 
-> After deploying both repositories on Render, replace the two placeholder URLs below with your live `.onrender.com` URLs, set `PARTNER_API_URL` on each Render service, commit, and submit in Platon.
-
-- **Own Deployed Application (App A):** `[PASTE_APP_A_RENDER_URL_HERE]`
-- **Partner Deployed Application (App B):** `[PASTE_APP_B_RENDER_URL_HERE]`
-- **Partner GitHub Repository:** `https://github.com/vistula-team-project-72564/vistula-marketplace-integration`
+- **Own Deployed Application (App A):** https://techcore-74378.onrender.com
+- **Partner Deployed Application (App B):** https://nordcampus-72564.onrender.com
+- **Partner GitHub Repository:** https://github.com/vistula-team-project-72564/vistula-marketplace-integration
 
 ## Application Description
 
