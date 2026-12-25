@@ -91,7 +91,7 @@ public class ProductService {
     }
 
     private String normalizeBlank(String value) {
-        return (value == null || value.isBlank()) ? null : value.trim();
+        return (value == null || value.isBlank()) ? "" : value.trim();
     }
 
     private ProductResponse toResponse(Product p) {
